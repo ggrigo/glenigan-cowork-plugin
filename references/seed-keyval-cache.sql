@@ -1,0 +1,220 @@
+-- ============================================================
+-- Seed: Portal Keyval Cache
+-- Pretrained lookup: planning_ref -> Idox keyval.
+-- Eliminates live extraction for known refs.
+-- Source: batch extraction run 2026-02-14
+-- Stats: 107 found, 48 not_found, 24 errors across 68 authorities
+-- Run: loaded by /glenigan-init after CREATE TABLE statements.
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS portal_keyvals (
+    planning_ref        TEXT PRIMARY KEY,
+    keyval              TEXT,                -- NULL for not_found/error entries
+    status              TEXT NOT NULL DEFAULT 'found',  -- 'found', 'not_found', 'portal_error'
+    authority_name      TEXT,                -- Council name
+    error_reason        TEXT,                -- Only for portal_error entries
+    cached_at           TEXT NOT NULL        -- ISO 8601
+);
+
+CREATE INDEX IF NOT EXISTS idx_keyvals_status ON portal_keyvals(status);
+CREATE INDEX IF NOT EXISTS idx_keyvals_authority ON portal_keyvals(authority_name);
+
+-- ============================================================
+-- FOUND KEYVALS (107 entries)
+-- These can be used immediately — no portal hit needed.
+-- ============================================================
+
+INSERT OR IGNORE INTO portal_keyvals (planning_ref, keyval, status, authority_name, error_reason, cached_at) VALUES
+    ('25/0685/FUL', 'SRVZB6JILHF00', 'found', 'Barnet', NULL, '2026-02-14'),
+    ('25/5020/FUL', 'T7B2TXJIFYL00', 'found', 'Barnet', NULL, '2026-02-14'),
+    ('26/0505/FUL', 'TA7BBLJIJ1H00', 'found', 'Barnet', NULL, '2026-02-14'),
+    ('26/00239/FUL', 'T9ZY3VBELW100', 'found', 'Bexley', NULL, '2026-02-14'),
+    ('00170/26', 'T9WA13DEG8300', 'found', 'Bolton', NULL, '2026-02-14'),
+    ('21433/25', 'T630D8DEMQ900', 'found', 'Bolton', NULL, '2026-02-14'),
+    ('21458/25', 'T6DW2FDEMTP00', 'found', 'Bolton', NULL, '2026-02-14'),
+    ('25/13666/LMA', 'T1COEEDNN0A00', 'found', 'Bristol', NULL, '2026-02-14'),
+    ('25/12514/F', 'SXFWU0DNKKN00', 'found', 'Bristol', NULL, '2026-02-14'),
+    ('26/10370/LB', 'T9KPE7DNKAE00', 'found', 'Bristol', NULL, '2026-02-14'),
+    ('25/02507/FUL', 'T4Y1FZECHP000', 'found', 'Cardiff', NULL, '2026-02-14'),
+    ('26/00160/FUL', 'T9OEQ4ELJK600', 'found', 'Cheltenham', NULL, '2026-02-14'),
+    ('25/01043/FUL', 'T4WNDBETGUB00', 'found', 'Chorley', NULL, '2026-02-14'),
+    ('26/00283/LBC', 'T9KDN1FIH7A00', 'found', 'Cotswold', NULL, '2026-02-14'),
+    ('26/00374/LBC', 'T9ZT4RFIHDY00', 'found', 'Cotswold', NULL, '2026-02-14'),
+    ('25/03449/FUL', 'T4KZJGJLKSQ00', 'found', 'Croydon', NULL, '2026-02-14'),
+    ('26/00289/FUL', 'T9TML4JLKKE00', 'found', 'Croydon', NULL, '2026-02-14'),
+    ('25/03623/FUL', 'T4FM87JNK5X00', 'found', 'Enfield', NULL, '2026-02-14'),
+    ('26/0142/FUL', 'T9OQ0FHBMNQ00', 'found', 'Exeter', NULL, '2026-02-14'),
+    ('25/1569/FUL', 'T59GNIHBKOL00', 'found', 'Exeter', NULL, '2026-02-14'),
+    ('25/1461/FUL', 'T4FR8MHBKA300', 'found', 'Exeter', NULL, '2026-02-14'),
+    ('26/00144/LBC', 'T9J7ZDHZHFL00', 'found', 'Hart', NULL, '2026-02-14'),
+    ('DC/24/1338', 'SJ857IIJMXJ00', 'found', 'Horsham', NULL, '2026-02-14'),
+    ('26/00048/LBC', 'T8SJPIIQJ3R00', 'found', 'Isle of Wight', NULL, '2026-02-14'),
+    ('26/00089/LB', 'T8RHACBOG6G00', 'found', 'Lambeth', NULL, '2026-02-14'),
+    ('26/00303/FUL', 'T9OLFQBOHI800', 'found', 'Lambeth', NULL, '2026-02-14'),
+    ('26/00288/FUL', 'T9OKWKBOHHE00', 'found', 'Lambeth', NULL, '2026-02-14'),
+    ('26/00139/LB', 'TA1NSJIZK0U00', 'found', 'Lancaster', NULL, '2026-02-14'),
+    ('25/01370/COU', 'T4XVWFJEK9O00', 'found', 'Lichfield', NULL, '2026-02-14'),
+    ('145027/LO/2026', 'T9BHYQBCMLV00', 'found', 'Manchester', NULL, '2026-02-14'),
+    ('144130/FO/2025', 'T3ED74BCJ3S00', 'found', 'Manchester', NULL, '2026-02-14'),
+    ('144411/FO/2025', 'T5033EBCK5Q00', 'found', 'Manchester', NULL, '2026-02-14'),
+    ('145096/FO/2026', 'T9VUTEBCMWX00', 'found', 'Manchester', NULL, '2026-02-14'),
+    ('145004/LO/2026', 'T97FMBBCMID00', 'found', 'Manchester', NULL, '2026-02-14'),
+    ('MC/26/0203', 'T9ZZ3TKNGZN00', 'found', 'Medway', NULL, '2026-02-14'),
+    ('MC/26/0160', 'T9QS4FKNJ2900', 'found', 'Medway', NULL, '2026-02-14'),
+    ('MC/25/2165', 'T57G1YKNJLZ00', 'found', 'Medway', NULL, '2026-02-14'),
+    ('2026/0118/LBC', 'T97DZPKPN2Q00', 'found', 'Mendip', NULL, '2026-02-14'),
+    ('2025/2000/LBC', 'T508AOKPLU000', 'found', 'Mendip', NULL, '2026-02-14'),
+    ('2025/2073/LBC', 'T5ODRPKPM0Y00', 'found', 'Mendip', NULL, '2026-02-14'),
+    ('2026/0237/DEM', 'T9ZGH4KP05P00', 'found', 'Mendip', NULL, '2026-02-14'),
+    ('P/25/0300', 'T5IMWAKQ01D00', 'found', 'Merthyr Tydfil', NULL, '2026-02-14'),
+    ('DM/2025/01110', 'T1E0QQKYK1900', 'found', 'Monmouthshire', NULL, '2026-02-14'),
+    ('25/02836/FUL', 'T7CZP6JYKKE00', 'found', 'Newham', NULL, '2026-02-14'),
+    ('26/00016/FUL', 'T8HCJ9JYHJ900', 'found', 'Newham', NULL, '2026-02-14'),
+    ('26/00060/FUL', 'T8T8A2JYLA700', 'found', 'Newham', NULL, '2026-02-14'),
+    ('26/00187/FUL', 'T9J5L5JYJMK00', 'found', 'Newham', NULL, '2026-02-14'),
+    ('26/00201/LBC', 'T9MXSOJYHNN00', 'found', 'Newham', NULL, '2026-02-14'),
+    ('25/02879/FUL', 'T7I5VIJYMT600', 'found', 'Newham', NULL, '2026-02-14'),
+    ('26/00134/COU', 'T97W1LJYJMJ00', 'found', 'Newham', NULL, '2026-02-14'),
+    ('25/0932', 'T4YA0ALCKCT00', 'found', 'Newport', NULL, '2026-02-14'),
+    ('25/P/2279/FUL', 'T4ZR6ELPKRM00', 'found', 'North Somerset', NULL, '2026-02-14'),
+    ('26/P/0278/LBC', 'TA1TEULPGND00', 'found', 'North Somerset', NULL, '2026-02-14'),
+    ('26/P/0091/FUL', 'T8WXSZLPFS500', 'found', 'North Somerset', NULL, '2026-02-14'),
+    ('FUL/355103/25', 'T2QP5XMC00J00', 'found', 'Oldham', NULL, '2026-02-14'),
+    ('25/00798/SCREEN', 'STSIZ8MF0XY00', 'found', 'Oxford', NULL, '2026-02-14'),
+    ('26/0072/LBC', 'T9VY9WMIMH500', 'found', 'Pendle', NULL, '2026-02-14'),
+    ('25/0779/FUL', 'T66PQQMIJKO00', 'found', 'Pendle', NULL, '2026-02-14'),
+    ('25/01468/LBC', 'T5CP80MMMBZ00', 'found', 'Plymouth', NULL, '2026-02-14'),
+    ('26/00185/MJR', 'TA1DGEMM05L00', 'found', 'Plymouth', NULL, '2026-02-14'),
+    ('26/00143/FUL', 'TA1G5DMOH6700', 'found', 'Portsmouth', NULL, '2026-02-14'),
+    ('DC/25/71163', 'T51L5CNRKBD00', 'found', 'Sandwell', NULL, '2026-02-14'),
+    ('DC/26/71376', 'T93Z8UNR06V00', 'found', 'Sandwell', NULL, '2026-02-14'),
+    ('DC/26/71377', 'T941EUNR06V00', 'found', 'Sandwell', NULL, '2026-02-14'),
+    ('DC/2026/00046', 'T8R93XNWICW00', 'found', 'Sefton', NULL, '2026-02-14'),
+    ('25/02418/FUL', 'T1LZA0BKIMC00', 'found', 'Sevenoaks', NULL, '2026-02-14'),
+    ('25/02237/LBCALT', 'T0MSLUBKI8P00', 'found', 'Sevenoaks', NULL, '2026-02-14'),
+    ('26/00093/LBC', 'T8M2B7TDFL100', 'found', 'Shropshire', NULL, '2026-02-14'),
+    ('26/00240/COU', 'T99R7GTD0M200', 'found', 'Shropshire', NULL, '2026-02-14'),
+    ('25/04177/FUL', 'T5BJJFTDLXX00', 'found', 'Shropshire', NULL, '2026-02-14'),
+    ('25/04085/ADV', 'T4WQD8TDLS800', 'found', 'Shropshire', NULL, '2026-02-14'),
+    ('25/04107/COU', 'T4YKU1TDLTD00', 'found', 'Shropshire', NULL, '2026-02-14'),
+    ('PL/2025/02329/PPFL', 'T7DB5NOEGOA00', 'found', 'Solihull', NULL, '2026-02-14'),
+    ('26/00110/FUL', 'T9TNEWOZ08G00', 'found', 'Southampton', NULL, '2026-02-14'),
+    ('26/00111/LBC', 'T9TNWOOZ08G00', 'found', 'Southampton', NULL, '2026-02-14'),
+    ('26/00102/FUL', 'T9KV7QOZ0YR00', 'found', 'Southampton', NULL, '2026-02-14'),
+    ('26/AP/0176', 'T99B5SKBKHJ00', 'found', 'Southwark', NULL, '2026-02-14'),
+    ('26/AP/0389', 'TA7C2NKBL1T00', 'found', 'Southwark', NULL, '2026-02-14'),
+    ('25/AP/3504', 'T6NBSUKBJ0N00', 'found', 'Southwark', NULL, '2026-02-14'),
+    ('26/AP/0172', 'T97ZY4KBKH200', 'found', 'Southwark', NULL, '2026-02-14'),
+    ('26/0100/FFU', 'T9W77KPRKXD00', 'found', 'Surrey Heath', NULL, '2026-02-14'),
+    ('2025/2298/FUL', 'T577YFEVHXZ00', 'found', 'Swansea', NULL, '2026-02-14'),
+    ('S/25/1254', 'T3HSTGPTJ8O00', 'found', 'Swindon', NULL, '2026-02-14'),
+    ('26/P/0044/FUL', 'T9IJNUQJMDE00', 'found', 'Torfaen', NULL, '2026-02-14'),
+    ('26/00271/LBC', 'T9ZZGWTYLBT00', 'found', 'Tunbridge Wells', NULL, '2026-02-14'),
+    ('26/00204/LBC', 'T9OSZYTYL6Y00', 'found', 'Tunbridge Wells', NULL, '2026-02-14'),
+    ('26/00152/FUL', 'T9BOKERD0OX00', 'found', 'West Berkshire', NULL, '2026-02-14'),
+    ('26/00233/FUL', 'T9U7PLRDGJC00', 'found', 'West Berkshire', NULL, '2026-02-14'),
+    ('25/01204/FULL', 'SS1I60RPLI200', 'found', 'Westminster', NULL, '2026-02-14'),
+    ('25/07802/FULL', 'T4ULY0RPFUV00', 'found', 'Westminster', NULL, '2026-02-14'),
+    ('25/07622/FULL', 'T4HN6BRPJFJ00', 'found', 'Westminster', NULL, '2026-02-14'),
+    ('25/07595/FULL', 'T4H6GYRPJC600', 'found', 'Westminster', NULL, '2026-02-14'),
+    ('25/07865/FULL', 'T4Y03QRPH4J00', 'found', 'Westminster', NULL, '2026-02-14'),
+    ('25/07934/FULL', 'T50E71RPHUX00', 'found', 'Westminster', NULL, '2026-02-14'),
+    ('25/07902/LBC', 'T4ZUR5RPHRJ00', 'found', 'Westminster', NULL, '2026-02-14'),
+    ('25/08220/LBC', 'T5KJAQRPHJV00', 'found', 'Westminster', NULL, '2026-02-14'),
+    ('25/08198/LBC', 'T5K5UHRPHH500', 'found', 'Westminster', NULL, '2026-02-14'),
+    ('25/07526/FULL', 'T49UMIRPH3W00', 'found', 'Westminster', NULL, '2026-02-14'),
+    ('26/00173/LIS', 'T9MIOJBPH8Z00', 'found', 'Winchester', NULL, '2026-02-14'),
+    ('26/00195/LIS', 'T9TUL0BPHB200', 'found', 'Winchester', NULL, '2026-02-14'),
+    ('26/00212/LIS', 'T9VMIEBPHCC00', 'found', 'Winchester', NULL, '2026-02-14'),
+    ('26/00093/TCP', 'T94B6FBPH1W00', 'found', 'Winchester', NULL, '2026-02-14'),
+    ('26/00022/LIS', 'T8JJZSBPGUX00', 'found', 'Winchester', NULL, '2026-02-14'),
+    ('26/00235/LIS', 'T9Y0JMBPHE000', 'found', 'Winchester', NULL, '2026-02-14'),
+    ('26/00024/LIS', 'T8JK1RBPGV100', 'found', 'Winchester', NULL, '2026-02-14'),
+    ('26/00023/LIS', 'T8JK0UBPGUZ00', 'found', 'Winchester', NULL, '2026-02-14'),
+    ('25/00594/FUL', 'SWKF8DRWJWL00', 'found', 'Wolverhampton', NULL, '2026-02-14');
+
+-- ============================================================
+-- NOT FOUND (48 entries)
+-- These refs returned no results. Prevents wasted re-attempts.
+-- ============================================================
+
+INSERT OR IGNORE INTO portal_keyvals (planning_ref, keyval, status, authority_name, error_reason, cached_at) VALUES
+    ('25/00677/FUL', NULL, 'not_found', 'Bracknell Forest', NULL, '2026-02-14'),
+    ('25/3508', NULL, 'not_found', 'Brent', NULL, '2026-02-14'),
+    ('25/2952', NULL, 'not_found', 'Brent', NULL, '2026-02-14'),
+    ('25/3046', NULL, 'not_found', 'Brent', NULL, '2026-02-14'),
+    ('BH2026/00165', NULL, 'not_found', 'Brighton & Hove', NULL, '2026-02-14'),
+    ('BH2025/03060', NULL, 'not_found', 'Brighton & Hove', NULL, '2026-02-14'),
+    ('25/13401/F', NULL, 'not_found', 'Bristol', NULL, '2026-02-14'),
+    ('72643', NULL, 'not_found', 'Bury', NULL, '2026-02-14'),
+    ('72745', NULL, 'not_found', 'Bury', NULL, '2026-02-14'),
+    ('72508', NULL, 'not_found', 'Bury', NULL, '2026-02-14'),
+    ('26/0041', NULL, 'not_found', 'Carlisle', NULL, '2026-02-14'),
+    ('PL/25/5491/FA', NULL, 'not_found', 'Chiltern', NULL, '2026-02-14'),
+    ('PL/25/6351/HB', NULL, 'not_found', 'Chiltern', NULL, '2026-02-14'),
+    ('PL/25/6713/HB', NULL, 'not_found', 'Chiltern', NULL, '2026-02-14'),
+    ('PL/25/6693/DE', NULL, 'not_found', 'Chiltern', NULL, '2026-02-14'),
+    ('25/01205/FULEIA', NULL, 'not_found', 'City of London', NULL, '2026-02-14'),
+    ('25/01132/FULL', NULL, 'not_found', 'City of London', NULL, '2026-02-14'),
+    ('25/01131/LBC', NULL, 'not_found', 'City of London', NULL, '2026-02-14'),
+    ('254840FUL', NULL, 'not_found', 'Ealing', NULL, '2026-02-14'),
+    ('260134FUL', NULL, 'not_found', 'Ealing', NULL, '2026-02-14'),
+    ('253988FUL', NULL, 'not_found', 'Ealing', NULL, '2026-02-14'),
+    ('26/00226/FUL', NULL, 'not_found', 'Ealing', NULL, '2026-02-14'),
+    ('25/04115/FUL', NULL, 'not_found', 'Ealing', NULL, '2026-02-14'),
+    ('26/P/00071', NULL, 'not_found', 'Guildford', NULL, '2026-02-14'),
+    ('25/P/01726', NULL, 'not_found', 'Guildford', NULL, '2026-02-14'),
+    ('26/P/00050', NULL, 'not_found', 'Guildford', NULL, '2026-02-14'),
+    ('HS/FA/25/00633', NULL, 'not_found', 'Hastings', NULL, '2026-02-14'),
+    ('HS/LB/25/00769', NULL, 'not_found', 'Hastings', NULL, '2026-02-14'),
+    ('HS/FA/26/00021', NULL, 'not_found', 'Hastings', NULL, '2026-02-14'),
+    ('26/00145/FULL', NULL, 'not_found', 'Mid Devon', NULL, '2026-02-14'),
+    ('26/00162/FULL', NULL, 'not_found', 'Mid Devon', NULL, '2026-02-14'),
+    ('25/01493/FULL', NULL, 'not_found', 'Mid Devon', NULL, '2026-02-14'),
+    ('26/00147/COU', NULL, 'not_found', 'Newham', NULL, '2026-02-14'),
+    ('26/00218/FUL', NULL, 'not_found', 'Newham', NULL, '2026-02-14'),
+    ('26/00233/FUL_southsomerset', NULL, 'not_found', 'South Somerset', NULL, '2026-02-14'),
+    ('25/02668/FULLS', NULL, 'not_found', 'Test Valley', NULL, '2026-02-14'),
+    ('25/02562/FULLN', NULL, 'not_found', 'Test Valley', NULL, '2026-02-14'),
+    ('PA/25/01925/NC', NULL, 'not_found', 'Tower Hamlets', NULL, '2026-02-14'),
+    ('PA/26/00180/NC', NULL, 'not_found', 'Tower Hamlets', NULL, '2026-02-14'),
+    ('25/07527/FULL', NULL, 'not_found', 'Westminster', NULL, '2026-02-14'),
+    ('25/07412/FULL', NULL, 'not_found', 'Westminster', NULL, '2026-02-14'),
+    ('25/07714/LBC', NULL, 'not_found', 'Westminster', NULL, '2026-02-14'),
+    ('25/08393/LBC', NULL, 'not_found', 'Westminster', NULL, '2026-02-14'),
+    ('25/07256/FULL', NULL, 'not_found', 'Westminster', NULL, '2026-02-14'),
+    ('25/07916/LBC', NULL, 'not_found', 'Westminster', NULL, '2026-02-14'),
+    ('25/08381/LBC', NULL, 'not_found', 'Westminster', NULL, '2026-02-14'),
+    ('25/08068/LBC', NULL, 'not_found', 'Westminster', NULL, '2026-02-14'),
+    ('25/08357/LBC', NULL, 'not_found', 'Westminster', NULL, '2026-02-14');
+
+-- ============================================================
+-- PORTAL ERRORS (24 entries)
+-- Portals offline, dead, or timed out.
+-- ============================================================
+
+INSERT OR IGNORE INTO portal_keyvals (planning_ref, keyval, status, authority_name, error_reason, cached_at) VALUES
+    ('P/26/00491/FUL', NULL, 'portal_error', 'Bournemouth, Christchurch, Poole', 'URL dead, old bournemouth.gov.uk domain', '2026-02-14'),
+    ('P/25/04476/FUL', NULL, 'portal_error', 'Bournemouth, Christchurch, Poole', 'URL dead, old bournemouth.gov.uk domain', '2026-02-14'),
+    ('P/25/04447/FUL', NULL, 'portal_error', 'Bournemouth, Christchurch, Poole', 'URL dead, old bournemouth.gov.uk domain', '2026-02-14'),
+    ('P/26/00440/FUL', NULL, 'portal_error', 'Bournemouth, Christchurch, Poole', 'URL dead, old bournemouth.gov.uk domain', '2026-02-14'),
+    ('P/26/00390/FUL', NULL, 'portal_error', 'Bournemouth, Christchurch, Poole', 'URL dead, old bournemouth.gov.uk domain', '2026-02-14'),
+    ('P/26/00517/FUL', NULL, 'portal_error', 'Bournemouth, Christchurch, Poole', 'URL dead, old bournemouth.gov.uk domain', '2026-02-14'),
+    ('26/0080/COU', NULL, 'portal_error', 'Caerphilly', 'TIMEOUT', '2026-02-14'),
+    ('PA26/00172', NULL, 'portal_error', 'Cornwall', 'PORTAL_OFFLINE', '2026-02-14'),
+    ('PA25/09132', NULL, 'portal_error', 'Cornwall', 'PORTAL_OFFLINE', '2026-02-14'),
+    ('PA26/00122', NULL, 'portal_error', 'Cornwall', 'PORTAL_OFFLINE', '2026-02-14'),
+    ('PA25/07954', NULL, 'portal_error', 'Cornwall', 'PORTAL_OFFLINE', '2026-02-14'),
+    ('PA25/08235', NULL, 'portal_error', 'Cornwall', 'PORTAL_OFFLINE', '2026-02-14'),
+    ('PA25/08803', NULL, 'portal_error', 'Cornwall', 'PORTAL_OFFLINE', '2026-02-14'),
+    ('PA26/00463', NULL, 'portal_error', 'Cornwall', 'PORTAL_OFFLINE', '2026-02-14'),
+    ('PA25/08871', NULL, 'portal_error', 'Cornwall', 'PORTAL_OFFLINE', '2026-02-14'),
+    ('25/3524/F', NULL, 'portal_error', 'Greenwich', 'TIMEOUT', '2026-02-14'),
+    ('25/3446/L', NULL, 'portal_error', 'Greenwich', 'TIMEOUT', '2026-02-14'),
+    ('2025/0437', NULL, 'portal_error', 'Rossendale', 'PORTAL_ERROR', '2026-02-14'),
+    ('F/TH/25/1036', NULL, 'portal_error', 'Thanet', 'TIMEOUT', '2026-02-14'),
+    ('F/TH/25/0889', NULL, 'portal_error', 'Thanet', 'TIMEOUT', '2026-02-14'),
+    ('25/01042/FUL', NULL, 'portal_error', 'Wyre', 'TIMEOUT', '2026-02-14'),
+    ('26/0065/LBC', NULL, 'portal_error', 'Wyre Forest', 'TIMEOUT', '2026-02-14'),
+    ('26/0092/FUL', NULL, 'portal_error', 'Wyre Forest', 'TIMEOUT', '2026-02-14'),
+    ('26/0037/FUL', NULL, 'portal_error', 'Wyre Forest', 'TIMEOUT', '2026-02-14');

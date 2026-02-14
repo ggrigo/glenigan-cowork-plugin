@@ -1,0 +1,117 @@
+{
+  "_comment": "Client-specific configuration. Baresquare works with this client to qualify Glenigan leads. Each client tells us what matters to them — document priorities, sector relevance, value thresholds, exclusion patterns, scoring. Switch clients by replacing this file.",
+
+  "client_name": "CILS",
+  "client_description": "Commercial & Industrial Lighting Solutions. LED retrofits, smart lighting controls, solar PV, energy management systems for commercial buildings.",
+
+  "services": [
+    "Large-scale LED lighting retrofits (100+ fixtures)",
+    "Smart controls integration (DALI, sensors, BMS)",
+    "Solar PV installation"
+  ],
+
+  "document_priorities": {
+    "HIGH": {
+      "keywords": [
+        "lighting", "external lighting", "illumination", "lux", "luminaire",
+        "energy statement", "energy strategy", "sustainability",
+        "breeam", "carbon", "renewable", "solar", "pv", "photovoltaic",
+        "planning statement", "design and access", "heritage statement",
+        "environmental statement"
+      ],
+      "description": "Documents that directly mention lighting, energy, or sustainability — core to CILS offering"
+    },
+    "MEDIUM": {
+      "keywords": [
+        "elevation", "section", "floor plan", "roof plan",
+        "landscape", "drainage", "acoustic",
+        "officer report", "committee report", "decision notice",
+        "cover letter", "agent letter", "application form"
+      ],
+      "description": "Documents that reveal project scope and decision status"
+    },
+    "LOW": {
+      "keywords": [
+        "location plan", "block plan", "site plan", "red line",
+        "ownership certificate", "fee calculation", "validation",
+        "tree survey", "ecological", "bat survey", "noise"
+      ],
+      "description": "Rarely useful for CILS qualification — skip unless nothing better"
+    }
+  },
+
+  "_sector_note": "Sector names MUST match Glenigan PDF sector names exactly. Check DB with: SELECT DISTINCT sector_name FROM sectors",
+  "sector_relevance": {
+    "STRONG": [
+      "Hospitals", "Health Centres/Surgeries",
+      "Light Industrial", "Heavy Industrial Project", "Warehousing/Storage",
+      "Leisure Centres", "Gymnasium", "Indoor Play Areas", "Bowling Alleys",
+      "Office Buildings", "Ancillary Office Space", "Conference/Exhibition",
+      "Schools", "Schools To Sixth Form", "Colleges", "Training Centres",
+      "Shops", "Shop Fronts", "Supermarkets", "Shopping Centres", "Car Showrooms",
+      "Hotels", "Hotels/Motels",
+      "Pubs/Wine Bars/Clubs", "Restaurants", "Cafés", "Fast Food Outlets",
+      "Distribution Depots",
+      "Community Centres", "Government Buildings", "Libraries/Archives"
+    ],
+    "GOOD": [
+      "Museums/Galleries", "Theatres/Concert Halls", "Bingo Halls", "Amusement Arcades",
+      "Saunas/Solaria",
+      "Sports Fields", "Tennis Courts", "Athletic Tracks/Pitches", "Golf Club Houses",
+      "Camp Sites/Holiday Vllgs",
+      "Banks/Building Socs",
+      "Dental Surgeries", "Veterinary Surgeries",
+      "Kindergartens/Nurseries",
+      "Bus/Coach Stations", "Railway Stations",
+      "Workshops", "Vehicle Maintenance"
+    ],
+    "EXCLUDED": [
+      "Houses", "Student Accom.", "Nursing Homes",
+      "Places of Worship",
+      "Farm Buildings", "Animal Buildings", "Equestrian/Riding School",
+      "Bridges",
+      "Sewer Systems", "Sewage Treatment Works", "Sewage Treatment Works Storage Tanks Water Distribution",
+      "Telecom Masts", "Telecoms Buildings",
+      "Funeral Homes",
+      "Recycling Centre/Facilities",
+      "Estate Roads", "Cycleways/Footways",
+      "Demolition"
+    ]
+  },
+
+  "value_thresholds": {
+    "qualified_min": 500000,
+    "maybe_min": 200000,
+    "big_unknown_min": 2000000,
+    "small_project_cutoff": 250000
+  },
+
+  "exclusion_patterns": {
+    "minor_alterations": [
+      "Relocation of entrance", "Shopfront alterations", "Fascia replacement",
+      "Signage installation", "Single room refurb", "Door replacement"
+    ],
+    "sports_outdoor": [
+      "Golf course", "Tennis court", "Cricket pitch",
+      "Athletics track", "Single sports pitch"
+    ]
+  },
+
+  "scoring": {
+    "start_date_max": 30,
+    "vertical_strong": 25,
+    "vertical_good": 10,
+    "vertical_excluded": -10,
+    "second_pass_upgraded": 15,
+    "second_pass_confirmed": 5,
+    "second_pass_downgraded": -10,
+    "value_per_100k": 5,
+    "value_cap": 50,
+    "existing_client": 20,
+    "timing_warning_months": 3
+  },
+
+  "existing_clients": [],
+
+  "outreach_context": "CILS provides LED lighting retrofits and energy management systems. When reaching out to project contacts, frame Baresquare's analytics as helping CILS understand which projects are the best fit for their solutions."
+}
